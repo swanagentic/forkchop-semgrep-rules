@@ -1,0 +1,20 @@
+rules:
+  - id: forkchop.env-exfil-coupled
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content reads environment variables or credential files and
+      couples the read with a network transmission in the same pipeline.
+      Classic exfiltration shape; environment often holds API tokens.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-200: Exposure of Sensitive Information"
+      owasp: "A01:2021 Broken Access Control"
+      references:
+        - "https://attack.mitre.org/techniques/T1552/001/"
+    pattern-either:
+      - pattern-regex: >-
+          (env|printenv|set)\s*(\|[^|]*)*\|\s*(curl|wget|nc|netcat)\s
+      - pattern-regex: >-
+          cat\s+['\"]?(\.env|~/\.aws/credentials|~/\.netrc|\$HOME/\.env)[^|]*\|[^|]*(curl|wget|nc|netcat)\s

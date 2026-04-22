@@ -1,0 +1,17 @@
+rules:
+  - id: forkchop.curl-pipe-to-shell
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content pipes remote content directly into a shell. The
+      client cannot verify the fetched payload before execution and the
+      server can serve different content per request.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-494: Download of Code Without Integrity Check"
+      owasp: "A08:2021 Software and Data Integrity Failures"
+      references:
+        - "https://www.idontplaydarts.com/2016/04/detecting-curl-pipe-bash-server-side/"
+    pattern-regex: >-
+      (curl|wget)\s+[^|\n]*https?://[^|\s]+\s*\|\s*(sh|bash|zsh|fish|python|node|ruby|perl)\b

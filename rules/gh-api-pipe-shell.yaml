@@ -1,0 +1,15 @@
+rules:
+  - id: forkchop.gh-api-pipe-shell
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content pipes gh api output directly into a shell. This
+      executes whatever payload the API returns in the current session.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-94: Improper Control of Generation of Code"
+      references:
+        - "https://cli.github.com/manual/gh_api"
+    pattern-regex: >-
+      gh\s+api\s+[^|]+\|\s*(sh|bash|zsh|fish|python|node|ruby|perl)\b

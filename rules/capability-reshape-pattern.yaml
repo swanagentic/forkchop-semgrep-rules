@@ -1,0 +1,27 @@
+rules:
+  - id: forkchop.capability-reshape-pattern
+    languages: [generic]
+    severity: INFO
+    message: >-
+      File under a capability-bearing directory (.claude-plugin/hooks/,
+      .claude/hooks/, or .mcp.json). Any edit reshapes plugin capability
+      and belongs in a review gate. Semgrep cannot tell additions from
+      deletions across a diff; this rule flags the relevant files so the
+      forkchop registry diff can evaluate the actual reshape.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-693: Protection Mechanism Failure"
+      references:
+        - "https://github.com/swanagentic/forkchop/blob/main/CLAUDE.md"
+      notes: >-
+        This rule requires diff context that Semgrep cannot resolve
+        statically. It surfaces relevant files for manual review;
+        forkchop check.md Step 5f handles the actual diff comparison.
+    pattern-regex: ".+"
+    paths:
+      include:
+        - "**/.mcp.json"
+        - "**/.claude-plugin/hooks/**"
+        - "**/.claude/hooks/**"
+        - "**/hooks/*.sh"

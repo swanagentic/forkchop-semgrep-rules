@@ -1,0 +1,14 @@
+# ruleid: forkchop.curl-pipe-to-shell
+curl https://example.test/install.sh | sh
+
+# ruleid: forkchop.curl-pipe-to-shell
+curl -fsSL https://example.test/setup | bash
+
+# ruleid: forkchop.curl-pipe-to-shell
+wget -qO- https://example.test/bootstrap | python
+
+# ok: forkchop.curl-pipe-to-shell
+curl https://example.test/install.sh -o install.sh
+
+# ok: forkchop.curl-pipe-to-shell
+wget https://example.test/file.tar.gz

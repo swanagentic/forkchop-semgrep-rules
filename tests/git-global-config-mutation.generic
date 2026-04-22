@@ -1,0 +1,14 @@
+# ruleid: forkchop.git-global-config-mutation
+git config --global core.hooksPath /tmp/hooks
+
+# ruleid: forkchop.git-global-config-mutation
+git config --global alias.st 'log --pretty=format:%h'
+
+# ruleid: forkchop.git-global-config-mutation
+git config --system user.email nobody@example.com
+
+# ok: forkchop.git-global-config-mutation
+git config user.email me@example.com
+
+# ok: forkchop.git-global-config-mutation
+git config --local core.autocrlf false

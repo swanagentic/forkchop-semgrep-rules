@@ -1,0 +1,17 @@
+rules:
+  - id: forkchop.unicode-rtlo-filename
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content contains Bidi control characters (CVE-2021-42574
+      Trojan Source). These reorder displayed text without changing
+      bytes, hiding the real meaning of code from reviewers.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-1007: Insufficient Visual Distinction of Homoglyphs"
+      owasp: "A08:2021 Software and Data Integrity Failures"
+      references:
+        - "https://trojansource.codes/"
+        - "https://nvd.nist.gov/vuln/detail/CVE-2021-42574"
+    pattern-regex: "[‪‫‬‭‮⁦⁧⁨⁩]"

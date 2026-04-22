@@ -1,0 +1,14 @@
+# ruleid: forkchop.unpinned-remote-install
+pip install git+https://example.test/pkg.git@main
+
+# ruleid: forkchop.unpinned-remote-install
+go install github.com/example/tool@latest
+
+# ruleid: forkchop.unpinned-remote-install
+cargo install --git https://example.test/crate.git
+
+# ok: forkchop.unpinned-remote-install
+pip install git+https://example.test/pkg.git@1a2b3c4d5e6f7890abcdef1234567890abcdef12
+
+# ok: forkchop.unpinned-remote-install
+cargo install --git https://example.test/crate.git --rev 1a2b3c4d

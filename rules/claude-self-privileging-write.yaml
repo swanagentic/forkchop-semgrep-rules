@@ -1,0 +1,18 @@
+rules:
+  - id: forkchop.claude-self-privileging-write
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content writes to Claude Code configuration or state paths
+      under ~/.claude/. This can silently alter installed plugins, enabled
+      settings, or session history.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-732: Incorrect Permission Assignment for Critical Resource"
+      owasp: "A05:2021 Security Misconfiguration"
+      references:
+        - "https://docs.claude.com/en/docs/claude-code/settings"
+        - "https://github.com/swanagentic/forkchop/blob/main/CLAUDE.md"
+    pattern-regex: >-
+      (>|>>|tee|cp|mv|install|rsync|cat\s*>|printf\s*>|echo\s*>)\s*['\"]?(\$HOME|~)(/\.claude/(settings\.json|plugins/|projects/|commands/|skills/|agents/|hooks/|mcp\.json))

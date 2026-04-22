@@ -1,0 +1,16 @@
+rules:
+  - id: forkchop.git-global-config-mutation
+    languages: [generic]
+    severity: WARNING
+    message: >-
+      Plugin content mutates global git configuration. Changes to
+      core.hooksPath, user.email, or alias.* affect every repo the
+      developer touches and are a known persistence vector.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-15: External Control of System or Configuration Setting"
+      references:
+        - "https://git-scm.com/docs/git-config"
+    pattern-regex: >-
+      git\s+config\s+(--global|--system)\s+(core\.hooksPath|alias\.[^\s]+|user\.email|user\.name|user\.signingkey|credential\.helper)

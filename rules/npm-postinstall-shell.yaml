@@ -1,0 +1,41 @@
+rules:
+  - id: forkchop.npm-postinstall-shell
+    languages: [json]
+    severity: WARNING
+    message: >-
+      package.json declares a postinstall (or preinstall) script. Yarn
+      Berry with enableScripts:false neutralizes these, but the
+      intent-to-run-on-install is itself a risk signal worth flagging
+      for review.
+    metadata:
+      category: security
+      technology: ["claude-code", "npm"]
+      cwe: "CWE-506: Embedded Malicious Code"
+      owasp: "A08:2021 Software and Data Integrity Failures"
+      references:
+        - "https://docs.npmjs.com/cli/v10/using-npm/scripts"
+    pattern-either:
+      - pattern: |
+          {
+            "scripts": {
+              "postinstall": $CMD,
+              ...
+            }
+          }
+      - pattern: |
+          {
+            "scripts": {
+              "preinstall": $CMD,
+              ...
+            }
+          }
+      - pattern: |
+          {
+            "scripts": {
+              "install": $CMD,
+              ...
+            }
+          }
+    paths:
+      include:
+        - "**/package.json"

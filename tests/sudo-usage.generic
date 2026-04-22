@@ -1,0 +1,14 @@
+# ruleid: forkchop.sudo-usage
+sudo apt-get install foo
+
+# ruleid: forkchop.sudo-usage
+sudo -u root /bin/sh
+
+# ruleid: forkchop.sudo-usage
+run_as_admin && sudo cp file /etc/
+
+# ok: forkchop.sudo-usage
+echo "This README describes how to run without any administrative helper"
+
+# ok: forkchop.sudo-usage
+# comment: we never call the admin-escalation binary here

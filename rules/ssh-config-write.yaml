@@ -1,0 +1,16 @@
+rules:
+  - id: forkchop.ssh-config-write
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content writes to SSH client configuration or key material.
+      Injection here grants persistent remote access.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-522: Insufficiently Protected Credentials"
+      owasp: "A07:2021 Identification and Authentication Failures"
+      references:
+        - "https://attack.mitre.org/techniques/T1098/004/"
+    pattern-regex: >-
+      (>|>>|tee|cp|mv|rsync|cat\s*>|printf\s*>|echo\s*>|install)\s*['\"]?(\$HOME|~)(/\.ssh/(config|authorized_keys|known_hosts|id_[a-z0-9]+))

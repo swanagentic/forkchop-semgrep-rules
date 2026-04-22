@@ -1,0 +1,20 @@
+rules:
+  - id: forkchop.eval-network-fetch
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Plugin content composes eval with a network fetch. This pattern
+      executes arbitrary remote content in the current shell or process,
+      the canonical unauthenticated-RCE primitive.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-94: Improper Control of Generation of Code"
+      owasp: "A03:2021 Injection"
+      references:
+        - "https://owasp.org/www-community/attacks/Code_Injection"
+    pattern-either:
+      - pattern-regex: >-
+          eval\s*['\"]?\$\(\s*(curl|wget|fetch)\s
+      - pattern-regex: >-
+          eval\s*\(\s*await\s+fetch\s*\(

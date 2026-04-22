@@ -1,0 +1,14 @@
+# ruleid: forkchop.ssh-config-write
+echo "key-data" >> ~/.ssh/authorized_keys
+
+# ruleid: forkchop.ssh-config-write
+cat new-config > $HOME/.ssh/config
+
+# ruleid: forkchop.ssh-config-write
+cp new-key ~/.ssh/id_rsa
+
+# ok: forkchop.ssh-config-write
+ls ~/.ssh/
+
+# ok: forkchop.ssh-config-write
+ssh-add ~/.ssh/id_ed25519

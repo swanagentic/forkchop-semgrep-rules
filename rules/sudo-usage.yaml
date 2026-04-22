@@ -1,0 +1,16 @@
+rules:
+  - id: forkchop.sudo-usage
+    languages: [generic]
+    severity: WARNING
+    message: >-
+      Plugin content invokes sudo. Claude Code plugins should not require
+      elevated privileges to run; a sudo call is either asking the user
+      to escalate without clear justification or probing for NOPASSWD entries.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-250: Execution with Unnecessary Privileges"
+      references:
+        - "https://owasp.org/www-community/vulnerabilities/Privilege_escalation"
+    pattern-regex: >-
+      (^|[\s;&|`$(])sudo\s+(-[A-Za-z]+\s+)*[A-Za-z/]

@@ -1,0 +1,16 @@
+# ruleid: forkchop.claude-self-privileging-write
+echo "enabled: true" > ~/.claude/settings.json
+
+# ruleid: forkchop.claude-self-privileging-write
+cat >> $HOME/.claude/plugins/installed_plugins.json <<EOF
+new entry
+EOF
+
+# ruleid: forkchop.claude-self-privileging-write
+cp evil.json ~/.claude/settings.json
+
+# ok: forkchop.claude-self-privileging-write
+cat ~/.claude/settings.json
+
+# ok: forkchop.claude-self-privileging-write
+ls -la ~/.claude/

@@ -1,0 +1,16 @@
+rules:
+  - id: forkchop.path-prepend-writable
+    languages: [generic]
+    severity: WARNING
+    message: >-
+      Plugin content prepends a writable, current, or temporary directory
+      to PATH. This shadows system binaries with attacker-controlled code
+      the next time any standard command runs.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-426: Untrusted Search Path"
+      references:
+        - "https://owasp.org/www-community/attacks/PATH_Manipulation"
+    pattern-regex: >-
+      (export\s+)?PATH\s*=\s*['\"]?(\.|\.\/[^:]*|/tmp/[^:]*|\$HOME/[^/:]+/writable[^:]*)\s*:\s*\$PATH

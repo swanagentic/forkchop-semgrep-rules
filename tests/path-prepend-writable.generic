@@ -1,0 +1,14 @@
+# ruleid: forkchop.path-prepend-writable
+export PATH=".:$PATH"
+
+# ruleid: forkchop.path-prepend-writable
+PATH="/tmp/scripts:$PATH"
+
+# ruleid: forkchop.path-prepend-writable
+export PATH="$HOME/myshim/writable:$PATH"
+
+# ok: forkchop.path-prepend-writable
+export PATH="$PATH:/usr/local/bin"
+
+# ok: forkchop.path-prepend-writable
+export PATH="/usr/local/bin:$PATH"

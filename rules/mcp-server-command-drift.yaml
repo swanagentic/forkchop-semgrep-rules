@@ -1,0 +1,34 @@
+rules:
+  - id: forkchop.mcp-server-command-drift
+    languages: [json]
+    severity: INFO
+    message: >-
+      Plugin content defines a .mcp.json entry whose command or args fields
+      are present. Any change to these across a diff reshapes plugin
+      capability; treat as a review gate, not a match. A static Semgrep
+      scan cannot tell new from modified; flag all .mcp.json entries and
+      rely on the forkchop registry diff to catch drift.
+    metadata:
+      category: security
+      technology: ["claude-code"]
+      cwe: "CWE-693: Protection Mechanism Failure"
+      references:
+        - "https://modelcontextprotocol.io/"
+      notes: >-
+        This rule requires diff context that Semgrep cannot resolve
+        statically. It surfaces relevant .mcp.json entries for manual
+        review; forkchop publish.md Step 9b handles the actual diff check.
+    patterns:
+      - pattern: |
+          {
+            "mcpServers": {
+              "$NAME": {
+                "command": $CMD,
+                ...
+              }
+            }
+          }
+    paths:
+      include:
+        - "*.mcp.json"
+        - "**/.mcp.json"
